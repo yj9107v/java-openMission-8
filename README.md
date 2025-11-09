@@ -1,1 +1,1 @@
-# java-lotto-precourse
+# java-openMission-precourse
