@@ -1,4 +1,4 @@
-package lotto.message;
+package lotto.message.user;
 
 public enum InputMessage {
 
