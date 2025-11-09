@@ -1,0 +1,16 @@
+package lotto.message.user;
+
+public enum LottoErrorMessage {
+
+    EXCEED_PURCHASE_AMOUNT("[ERROR] 로또 구입금액은 1인당 최대 20,000원입니다.");
+
+    private final String message;
+
+    LottoErrorMessage(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}
