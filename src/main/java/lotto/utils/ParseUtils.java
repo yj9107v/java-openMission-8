@@ -14,14 +14,14 @@ public final class ParseUtils {
 
     // 이 부분을 Controller 단에 나중에 옮기기
     public static int parsePurchaseAmount(String rawPurchaseAmount) {
-        return parseIntStrict(rawPurchaseAmount, LottoPolicy.MAX_PURCHASE_AMOUNT,
-                LottoErrorMessage.EXCEED_PURCHASE_AMOUNT.getMessage());
+        return parseIntStrict(rawPurchaseAmount);
     }
 
-    private static int parseIntStrict(String input, int maxValue, String message) {
+    private static int parseIntStrict(String input) {
         CommonValidator.validateBlank(input);
         CommonValidator.validateNumericStrict(input);
-        CommonValidator.validateIntegerRange(input, maxValue, message);
+        CommonValidator.validateIntegerRange(input);
+
         return Integer.parseInt(input);
     }
 }
