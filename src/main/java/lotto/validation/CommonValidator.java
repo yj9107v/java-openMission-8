@@ -2,7 +2,6 @@ package lotto.validation;
 
 import lotto.message.developer.DeveloperErrorMessage;
 import lotto.message.user.CommonErrorMessage;
-import org.junit.platform.commons.util.StringUtils;
 
 public final class CommonValidator {
 
@@ -13,27 +12,29 @@ public final class CommonValidator {
     }
 
     public static void validateBlank(String input) {
-        if (StringUtils.isBlank(input)) {
+        if (input == null || input.isBlank()) {
             throw new IllegalArgumentException(CommonErrorMessage.INPUT_EMPTY.getMessage());
         }
     }
 
     public static void validateNumericStrict(String input) {
-        if (input.matches(STRICT_NUMERIC_PATTERN)) {
+        if (!input.matches(STRICT_NUMERIC_PATTERN)) {
             throw new IllegalArgumentException(CommonErrorMessage.NOT_STRICT_NUMERIC.getMessage());
         }
     }
 
-    public static void validateIntegerRange(String input, int maxValue, String message) {
+    public static void validateIntegerRange(String input) {
         try {
-            int value = Integer.parseInt(input);
-
-            if (value > maxValue) {
-                throw new IllegalArgumentException(message);
-            }
-
+            Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(CommonErrorMessage.INTEGER_OVERFLOW.getMessage());
+        }
+    }
+
+    // 구입금액 검증에 넣기
+    public static void validateMaxValue(int value, int maxValue, String message) {
+        if (value > maxValue) {
+            throw new IllegalArgumentException(message);
         }
     }
 
