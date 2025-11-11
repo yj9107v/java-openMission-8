@@ -31,11 +31,4 @@ public final class CommonValidator {
         }
     }
 
-    // 구입금액 검증에 넣기
-    public static void validateMaxValue(int value, int maxValue, String message) {
-        if (value > maxValue) {
-            throw new IllegalArgumentException(message);
-        }
-    }
-
 }
