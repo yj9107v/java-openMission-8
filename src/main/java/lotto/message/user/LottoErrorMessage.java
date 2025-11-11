@@ -2,7 +2,8 @@ package lotto.message.user;
 
 public enum LottoErrorMessage {
 
-    EXCEED_PURCHASE_AMOUNT("[ERROR] 로또 구입금액은 1인당 최대 20,000원입니다.");
+    INVALID_PURCHASE_UNIT("[ERROR] 로또 구입금액은 1,000원 단위로 입력해야 합니다."),
+    EXCEED_MAX_PURCHASE_AMOUNT("[ERROR] 로또 구입금액은 1인당 최대 20,000원입니다.");
 
     private final String message;
 
