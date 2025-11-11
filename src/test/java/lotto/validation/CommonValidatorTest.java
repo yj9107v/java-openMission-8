@@ -50,7 +50,7 @@ public class CommonValidatorTest {
         }
 
         @ParameterizedTest(name = "[{index}] input=\"{0}\" → 예외 발생")
-        @ValueSource(strings = {"0", "01", "-1"})
+        @ValueSource(strings = {"0", "01", "-1", "1 2"})
         @DisplayName("입력값이 엄격한 숫자가 아니라면 예외를 던진다(0, 0으로 시작하는 숫자, 음수, 공백 섞인 숫자 -> 중에 해당된 경우 예외)")
         void given_notStrictNumericInput_when_validateNumericStrict_expect_throwException(String input) {
             assertThatIllegalArgumentException()
