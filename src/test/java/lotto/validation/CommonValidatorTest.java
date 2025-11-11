@@ -43,16 +43,16 @@ public class CommonValidatorTest {
     class ValidateNumericStrict {
 
         @Test
-        @DisplayName("입력값이 엄격한 숫자면 예외를 던지지 않는다 (0, 0으로 시작하는 숫자, 음수, 공백 섞인 숫자 -> 중에 해당 X)")
-        void given_strictNumericInput_when_validateNumericStrict_expect_doesNotThrowException() {
+        @DisplayName("입력값이 올바른 숫자면 예외를 던지지 않는다 (0, 0으로 시작하는 숫자, 음수, 공백 섞인 숫자 -> 중에 해당 X)")
+        void given_validNumericInput_when_validateNumericStrict_expect_doesNotThrowException() {
             assertThatCode(() -> CommonValidator.validateNumericStrict(input))
                     .doesNotThrowAnyException();
         }
 
         @ParameterizedTest(name = "[{index}] input=\"{0}\" → 예외 발생")
         @ValueSource(strings = {"0", "01", "-1", "1 2"})
-        @DisplayName("입력값이 엄격한 숫자가 아니라면 예외를 던진다(0, 0으로 시작하는 숫자, 음수, 공백 섞인 숫자 -> 중에 해당된 경우 예외)")
-        void given_notStrictNumericInput_when_validateNumericStrict_expect_throwException(String input) {
+        @DisplayName("입력값이 잘못된 숫자(0, 0으로 시작하는 숫자, 음수, 공백 섞인 숫자)인 경우 예외를 던진다")
+        void given_invalidNumericInput_when_validateNumericStrict_expect_throwException(String input) {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> CommonValidator.validateNumericStrict(input))
                     .withMessage(CommonErrorMessage.NOT_STRICT_NUMERIC.getMessage());
