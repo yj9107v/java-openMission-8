@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.Objects;
 import lotto.domain.policy.LottoPolicy;
 import lotto.message.user.LottoErrorMessage;
 
@@ -22,8 +23,9 @@ public class PurchaseAmount {
         return amount / LottoPolicy.LOTTO_PRICE;
     }
 
-    public int calculateProfitRate(int totalPrice) {
-        return totalPrice / amount * PERCENT;
+    // 로또 결과에 메서드 옮기기
+    public double calculateProfitRate(int totalPrice) {
+        return (double) totalPrice / amount * PERCENT;
     }
 
     private void validate(int amount) {
@@ -41,5 +43,19 @@ public class PurchaseAmount {
         if (amount > LottoPolicy.MAX_PURCHASE_AMOUNT) {
             throw new IllegalArgumentException(LottoErrorMessage.EXCEED_MAX_PURCHASE_AMOUNT.getMessage());
         }
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        PurchaseAmount that = (PurchaseAmount) object;
+        return amount == that.amount;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(amount);
     }
 }
