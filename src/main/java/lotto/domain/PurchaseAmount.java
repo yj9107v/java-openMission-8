@@ -1,14 +1,13 @@
 package lotto.domain;
 
-import java.util.Objects;
 import lotto.domain.policy.LottoPolicy;
 import lotto.message.user.LottoErrorMessage;
 
 public class PurchaseAmount {
 
-    private final int amount;
     private static final int PERCENT = 100;
     private static final int REMAINDER_ZERO = 0;
+    private final int amount;
 
     private PurchaseAmount(int amount) {
         validate(amount);
@@ -29,14 +28,8 @@ public class PurchaseAmount {
     }
 
     private void validate(int amount) {
-        validateMultipleOfLottoPrice(amount);
         validateNotExceedMaxPurchaseAmount(amount);
-    }
-
-    private void validateMultipleOfLottoPrice(int amount) {
-        if (amount % LottoPolicy.LOTTO_PRICE != REMAINDER_ZERO) {
-            throw new IllegalArgumentException(LottoErrorMessage.INVALID_PURCHASE_UNIT.getMessage());
-        }
+        validateMultipleOfLottoPrice(amount);
     }
 
     private void validateNotExceedMaxPurchaseAmount(int amount) {
@@ -45,17 +38,10 @@ public class PurchaseAmount {
         }
     }
 
-    @Override
-    public boolean equals(Object object) {
-        if (object == null || getClass() != object.getClass()) {
-            return false;
+    private void validateMultipleOfLottoPrice(int amount) {
+        if (amount % LottoPolicy.LOTTO_PRICE != REMAINDER_ZERO) {
+            throw new IllegalArgumentException(LottoErrorMessage.INVALID_PURCHASE_UNIT.getMessage());
         }
-        PurchaseAmount that = (PurchaseAmount) object;
-        return amount == that.amount;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(amount);
-    }
 }
