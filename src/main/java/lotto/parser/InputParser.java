@@ -1,12 +1,12 @@
-package lotto.utils;
+package lotto.parser;
 
 import lotto.message.developer.DeveloperErrorMessage;
 import lotto.validation.CommonValidator;
 
-public final class ParseUtils {
+public final class InputParser {
 
-    private ParseUtils() {
-        throw new AssertionError(DeveloperErrorMessage.CANNOT_INSTANCE_CLASS.format(ParseUtils.class.getName()));
+    private InputParser() {
+        throw new AssertionError(DeveloperErrorMessage.CANNOT_INSTANCE_CLASS.format(InputParser.class.getName()));
     }
 
     public static int parseIntStrict(String input) {
