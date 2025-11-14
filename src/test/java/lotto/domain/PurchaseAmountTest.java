@@ -14,7 +14,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 public class PurchaseAmountTest {
 
     @Nested
-    @DisplayName("정적 팩토리 메서드를 통해 생성자 호출하여 구입금액 검증 후 객체 생성")
+    @DisplayName("PurchaseAmount 생성자 호출 시 검증 성공/실패 여부에 객체 생성")
     class createInstance {
 
         @Test
@@ -27,7 +27,7 @@ public class PurchaseAmountTest {
 
         @ParameterizedTest(name = "[{index}] 구입금액: {0}원 -> 로또 가격 배수 아님")
         @ValueSource(ints = {1_001, 2_999, 3_100})
-        @DisplayName("구입금액 로또 가격 배수 아닐 경우 검증 실패하며 객체 생성 실패")
+        @DisplayName("구입금액 로또 가격 배수 아닐 경우 예외가 발생하며 객체 생성 실패")
         void given_notMultipleOfLottoPrice_when_of_expect_failureCreateInstance(int purchaseAmount) {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> PurchaseAmount.of(purchaseAmount))
@@ -36,7 +36,7 @@ public class PurchaseAmountTest {
 
         @ParameterizedTest(name = "[{index}] 구입금액: {0}원 -> 최대 금액 초과")
         @ValueSource(ints = {20_001, 21_000, 30_000})
-        @DisplayName("구입금액 로또 최대 구입금액 넘을 경우 검증 실패하며 객체 생성 실패")
+        @DisplayName("구입금액 로또 최대 구입금액 넘을 경우 예외가 발생하며 객체 생성 실패")
         void given_exceedMaxPurchaseAmount_when_of_expect_failureCreateInstance(int purchaseAmount) {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> PurchaseAmount.of(purchaseAmount))
@@ -45,7 +45,7 @@ public class PurchaseAmountTest {
     }
 
     @Nested
-    @DisplayName("객체 생성 후 로또 티켓 개수 변환")
+    @DisplayName("PurchaseAmount 객체 생성 후 로또 티켓 개수 변환")
     class ToTicketCount {
 
         @ParameterizedTest(name = "[{index}] 구입금액: {0}원 -> 티켓 발행")
