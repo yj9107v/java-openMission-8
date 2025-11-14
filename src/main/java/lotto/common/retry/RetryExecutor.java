@@ -1,12 +1,12 @@
-package lotto.utils;
+package lotto.common.retry;
 
 import java.util.function.Supplier;
 import lotto.message.developer.DeveloperErrorMessage;
 
-public final class ReInputUtils {
+public final class RetryExecutor {
 
-    private ReInputUtils() {
-        throw new AssertionError(DeveloperErrorMessage.CANNOT_INSTANCE_CLASS.format(ReInputUtils.class.getName()));
+    private RetryExecutor() {
+        throw new AssertionError(DeveloperErrorMessage.CANNOT_INSTANCE_CLASS.format(RetryExecutor.class.getName()));
     }
 
     public static <T> T retryUntilValid(Supplier<T> supplier) {
