@@ -1,0 +1,44 @@
+package lotto.domain;
+
+import java.util.List;
+import lotto.domain.policy.LottoPolicy;
+import lotto.message.user.LottoErrorMessage;
+
+public class Lotto {
+    private final List<Integer> numbers;
+
+    private Lotto(List<Integer> numbers) {
+        validate(numbers);
+        this.numbers = numbers;
+    }
+
+    public static Lotto of(List<Integer> numbers) {
+        return new Lotto(numbers);
+    }
+
+    private void validate(List<Integer> numbers) {
+        validateCount(numbers);
+        validateNoDuplicate(numbers);
+        validateRange(numbers);
+    }
+
+    private static void validateCount(List<Integer> numbers) {
+        if (numbers.size() != LottoPolicy.NUMBER_COUNT) {
+            throw new IllegalArgumentException(LottoErrorMessage.INVALID_NUMBER_COUNT.getMessage());
+        }
+    }
+
+    private static void validateNoDuplicate(List<Integer> numbers) {
+        if (numbers.stream().distinct().count() != LottoPolicy.NUMBER_COUNT) {
+            throw new IllegalArgumentException(LottoErrorMessage.DUPLICATED_NUMBER.getMessage());
+        }
+    }
+
+    private static void validateRange(List<Integer> numbers) {
+        if (numbers.stream()
+                .anyMatch(number -> (number < LottoPolicy.MIN_NUMBER) || (number > LottoPolicy.MAX_NUMBER))) {
+            throw new IllegalArgumentException(LottoErrorMessage.OUT_OF_RANGE_NUMBER.getMessage());
+        }
+    }
+
+}
