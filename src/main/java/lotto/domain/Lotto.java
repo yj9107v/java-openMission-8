@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.List;
+import java.util.Objects;
 import lotto.domain.policy.LottoPolicy;
 import lotto.message.user.LottoErrorMessage;
 
@@ -9,7 +10,7 @@ public class Lotto {
 
     private Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = List.copyOf(numbers);
     }
 
     public static Lotto of(List<Integer> numbers) {
@@ -41,4 +42,17 @@ public class Lotto {
         }
     }
 
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) {
+            return false;
+        }
+        Lotto lotto = (Lotto) object;
+        return Objects.equals(numbers, lotto.numbers);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(numbers);
+    }
 }
