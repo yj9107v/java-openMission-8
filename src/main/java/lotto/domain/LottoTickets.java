@@ -1,12 +1,14 @@
 package lotto.domain;
 
 import java.util.List;
+import lotto.message.developer.DeveloperErrorMessage;
 
 public class LottoTickets {
 
     private final List<Lotto> tickets;
 
     private LottoTickets(List<Lotto> tickets) {
+        validateNotNullOrEmpty(tickets);
         this.tickets = List.copyOf(tickets);
     }
 
@@ -16,5 +18,11 @@ public class LottoTickets {
 
     public List<Lotto> values() {
         return tickets;
+    }
+
+    private void validateNotNullOrEmpty(List<Lotto> tickets) {
+        if (tickets == null || tickets.isEmpty()) {
+            throw new IllegalArgumentException(DeveloperErrorMessage.NULL_VALUE.getMessage());
+        }
     }
 }

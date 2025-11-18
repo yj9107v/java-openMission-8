@@ -3,6 +3,7 @@ package lotto.domain;
 import java.util.List;
 import java.util.Objects;
 import lotto.domain.policy.LottoPolicy;
+import lotto.message.developer.DeveloperErrorMessage;
 import lotto.message.user.LottoErrorMessage;
 
 public class Lotto {
@@ -18,9 +19,16 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
+        validateNotNullOrEmpty(numbers);
         validateCount(numbers);
         validateNoDuplicate(numbers);
         validateRange(numbers);
+    }
+
+    private void validateNotNullOrEmpty(List<Integer> numbers) {
+        if (numbers == null || numbers.isEmpty()) {
+            throw new IllegalArgumentException(DeveloperErrorMessage.NULL_VALUE.getMessage());
+        }
     }
 
     private static void validateCount(List<Integer> numbers) {
