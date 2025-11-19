@@ -1,6 +1,6 @@
 package lotto.message.user;
 
-public enum CommonErrorMessage {
+public enum ParserErrorMessage {
 
     INPUT_EMPTY("[ERROR] 입력값이 비어있습니다."),
     NOT_STRICT_NUMERIC("[ERROR] 입력값은 숫자여야 합니다.(0, 음수, 공백 X)"),
@@ -8,7 +8,7 @@ public enum CommonErrorMessage {
 
     private final String message;
 
-    CommonErrorMessage(String message) {
+    ParserErrorMessage(String message) {
         this.message = message;
     }
 
