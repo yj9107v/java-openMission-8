@@ -18,6 +18,10 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
+    public List<Integer> numbers() {
+        return numbers;
+    }
+
     private void validate(List<Integer> numbers) {
         validateNotNullOrEmpty(numbers);
         validateCount(numbers);
