@@ -2,6 +2,7 @@ package lotto.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,13 +13,24 @@ import org.junit.jupiter.api.Test;
 
 public class LottoTicketsTest {
 
+    private static final Lotto VALID_LOTTO = Lotto.of(List.of(1, 2, 3, 4, 5, 6));
+
     @Nested
-    @DisplayName("LottoTickets 생성 시 null 값이 전달되면 예외를 던진다")
-    class NullValueTest {
+    @DisplayName("LottoTickets 생성 검증")
+    class createInstanceTest {
 
         @Test
-        @DisplayName("LottoTickets.of()에 null이 전달되면 예외를 던진다")
-        void given_nullList_when_of_then_throwException() {
+        @DisplayName("올바른 값이 전달되면 LottoTickets 객체를 생성한다")
+        void given_validLottoTickets_when_of_then_createInstance() {
+            LottoTickets lottoTickets = LottoTickets.of(List.of(VALID_LOTTO));
+
+            assertThat(lottoTickets).isNotNull();
+            assertThat(lottoTickets.values().size()).isEqualTo(1);
+        }
+
+        @Test
+        @DisplayName("null이 전달되면 예외를 던진다")
+        void given_nullArgument_when_of_then_throwException() {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> LottoTickets.of(null))
                     .withMessage(DeveloperErrorMessage.NULL_VALUE.getMessage());
@@ -29,19 +41,26 @@ public class LottoTicketsTest {
     @DisplayName("LottoTickets 방어적 복사/내부 리스트 불변성 테스트")
     class ImmutabilityTest {
 
-        private static final List<Integer> VALID_NUMBERS = List.of(1, 2, 3, 4, 5, 6);
-
         @Test
-        @DisplayName("외부에서 원본 리스트를 변경해도 LottoTickets 객체 내부 상태는 변하지 않는다")
-        void given_externalListModified_when_modifyList_then_internalListRemainsUnchanged() {
-            List<Lotto> original = new ArrayList<>(List.of(Lotto.of(VALID_NUMBERS)));
+        @DisplayName("생성 시 전달된 리스트를 수정해도 LottoTickets 내부 상태는 변경되지 않는다")
+        void given_externalListModified_when_originalListChanged_then_internalStateIsUnchanged() {
+            List<Lotto> original = new ArrayList<>(List.of(VALID_LOTTO));
             LottoTickets lottoTickets = LottoTickets.of(original);
 
-            original.add(Lotto.of(VALID_NUMBERS));
+            original.add(VALID_LOTTO);
 
-            assertThat(lottoTickets.values()).hasSize(1);
+            assertThat(lottoTickets.values()).containsExactly(VALID_LOTTO);
         }
 
-        // 반환 리스트가 없음
+        @Test
+        @DisplayName("values()가 반환한 외부 리스트는 수정할 수 없다")
+        void given_lottoTickets_when_values_then_returnedListIsUnmodifiable() {
+            LottoTickets lottoTickets = LottoTickets.of(List.of(VALID_LOTTO));
+
+            List<Lotto> returnTickets = lottoTickets.values();
+
+            assertThatThrownBy(() -> returnTickets.add(VALID_LOTTO))
+                    .isInstanceOf(UnsupportedOperationException.class);
+        }
     }
 }
