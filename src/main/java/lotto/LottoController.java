@@ -1,8 +1,10 @@
 package lotto;
 
+import java.util.List;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoTickets;
 import lotto.domain.PurchaseAmount;
+import lotto.domain.WinningNumbers;
 import lotto.infra.MissionUtilsLottoNumberGenerator;
 import lotto.message.user.InputMessage;
 import lotto.message.user.OutputMessage;
@@ -28,6 +30,8 @@ public class LottoController {
         printLottoResult(OutputMessage.PURCHASE_COUNT_MESSAGE.format(ticketCount));
         LottoTickets lottoTickets = getLottoTickets(createLottoMachine(), ticketCount);
         printPurchasedTickets(lottoTickets);
+
+        WinningNumbers winningNumbers = getWinningNumbers();
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -38,12 +42,24 @@ public class LottoController {
         });
     }
 
+    private WinningNumbers getWinningNumbers() {
+        return RetryExecutor.retryUntilValid(() -> {
+            String rawWinningNumbers = getUserInput(InputMessage.WINNING_NUMBERS.getMessage());
+            List<Integer> winningNumbers = parseWinningNumbers(rawWinningNumbers);
+            return WinningNumbers.of(winningNumbers);
+        });
+    }
+
     private String getUserInput(String inputGuideMessage) {
         return inputView.askUserInput(inputGuideMessage);
     }
 
-    public int parsePurchaseAmount(String rawPurchaseAmount) {
+    private int parsePurchaseAmount(String rawPurchaseAmount) {
         return InputParser.parseIntStrict(rawPurchaseAmount);
+    }
+
+    private List<Integer> parseWinningNumbers(String rawWinningNumbers) {
+        return InputParser.parseDelimitedToIntegersStrict(rawWinningNumbers);
     }
 
     private int getTicketCount(PurchaseAmount purchaseAmount) {
@@ -54,11 +70,11 @@ public class LottoController {
         outputView.printUserResult(message);
     }
 
-    private static LottoMachine createLottoMachine() {
+    private LottoMachine createLottoMachine() {
         return LottoMachine.withGenerator(new MissionUtilsLottoNumberGenerator());
     }
 
-    private static LottoTickets getLottoTickets(LottoMachine lottoMachine, int ticketCount) {
+    private LottoTickets getLottoTickets(LottoMachine lottoMachine, int ticketCount) {
         return LottoTickets.of(lottoMachine.issueTickets(ticketCount));
     }
 
