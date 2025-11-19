@@ -19,25 +19,26 @@ class LottoTest {
 
     @Nested
     @DisplayName("Lotto 생성 시 검증에 성공하면 객체 생성")
-    class SuccessCreateInstance {
+    class SuccessCreateInstanceTest {
 
         @Test
-        @DisplayName("로또 번호 검증 통과 시 객체 생성 성공")
+        @DisplayName("올바른 값이 전달되면 Lotto 객체를 생성한다")
         void given_validLottoNumber_when_of_then_successCreateInstance() {
             Lotto lotto = Lotto.of(VALID_NUMBERS);
 
             assertThat(lotto).isNotNull();
+            assertThat(lotto.numbers()).isEqualTo(VALID_NUMBERS);
         }
 
     }
 
     @Nested
     @DisplayName("Lotto 생성 시 검증에 실패하면 예외를 던짐")
-    class FailureCreateInstance {
+    class FailureCreateInstanceTest {
 
         @Test
         @DisplayName("Lotto.of()에 null이 전달되면 예외를 던진다")
-        void given_nullList_when_of_then_throwException() {
+        void given_nullArgument_when_of_then_throwException() {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> Lotto.of(null))
                     .withMessage(DeveloperErrorMessage.NULL_VALUE.getMessage());
@@ -72,18 +73,29 @@ class LottoTest {
     @DisplayName("Lotto 방어적 복사/내부 리스트 불변성 테스트")
     class ImmutabilityTest {
 
+        private final int EXTRA_VALUE = 7;
+
         @Test
-        @DisplayName("외부에서 원본 리스트를 변경해도 Lotto 객체 내부 상태는 변하지 않는다")
+        @DisplayName("생성 시 전달된 리스트를 수정해도 Lotto 내부 상태는 변경되지 않는다")
         void given_externalListModified_when_modifyList_then_internalListRemainsUnchanged() {
             List<Integer> original = new ArrayList<>(VALID_NUMBERS);
             Lotto lotto = Lotto.of(original);
 
-            original.add(7);
+            original.add(EXTRA_VALUE);
 
-            Lotto expect = Lotto.of(VALID_NUMBERS);
-            assertThat(lotto).isEqualTo(expect);
+            Lotto expected = Lotto.of(VALID_NUMBERS);
+            assertThat(lotto).isEqualTo(expected);
         }
 
-        // 반환 리스트가 없음
+        @Test
+        @DisplayName("numbers()가 반환한 외부 리스트는 수정할 수 없다")
+        void given_integers_when_numbers_then_returnedListIsUnmodifiable() {
+            Lotto lotto = Lotto.of(VALID_NUMBERS);
+
+            List<Integer> returnLotto = lotto.numbers();
+
+            assertThatThrownBy(() -> returnLotto.add(EXTRA_VALUE))
+                    .isInstanceOf(UnsupportedOperationException.class);
+        }
     }
 }
