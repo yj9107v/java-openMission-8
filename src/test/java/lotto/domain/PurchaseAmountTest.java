@@ -14,12 +14,12 @@ import org.junit.jupiter.params.provider.ValueSource;
 public class PurchaseAmountTest {
 
     @Nested
-    @DisplayName("PurchaseAmount 생성자 호출 시 검증 성공/실패 여부에 객체 생성")
-    class createInstance {
+    @DisplayName("PurchaseAmount 생성 검증")
+    class createInstanceTest {
 
         @Test
-        @DisplayName("구입금액 검증 통과 시 객체 생성 성공")
-        void given_validPurchaseAmount_when_of_expect_successCreateInstance() {
+        @DisplayName("올바른 값이 전달되면 PurchaseAmount 객체를 생성한다")
+        void given_validPurchaseAmount_when_of_expect_createInstance() {
             PurchaseAmount amount = PurchaseAmount.of(LOTTO_PRICE);
 
             assertThat(amount).isNotNull();
@@ -46,7 +46,7 @@ public class PurchaseAmountTest {
 
     @Nested
     @DisplayName("PurchaseAmount 객체 생성 후 로또 티켓 개수 변환")
-    class ToTicketCount {
+    class ToTicketCountTest {
 
         @ParameterizedTest(name = "[{index}] 구입금액: {0}원 -> 티켓 발행")
         @ValueSource(ints = {1000, 2000, 10000})
