@@ -1,10 +1,12 @@
 package lotto.parser;
 
+import java.util.List;
 import lotto.message.developer.DeveloperErrorMessage;
 import lotto.message.user.ParserErrorMessage;
 
 public final class InputParser {
 
+    private static final String DELIMITER = ",";
     private static final String STRICT_NUMERIC_PATTERN = "[1-9]\\d*";
 
     private InputParser() {
@@ -17,6 +19,17 @@ public final class InputParser {
         validateIntegerRange(input);
 
         return Integer.parseInt(input);
+    }
+
+    public static List<Integer> parseDelimitedToIntegersStrict(String input) {
+        return splitByDelimiterStrict(input).stream()
+                .map(InputParser::parseIntStrict)
+                .toList();
+    }
+
+    private static List<String> splitByDelimiterStrict(String input) {
+        validateBlank(input);
+        return List.of(input.split(DELIMITER));
     }
 
     private static void validateBlank(String input) {
