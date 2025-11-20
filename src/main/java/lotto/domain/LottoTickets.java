@@ -16,13 +16,21 @@ public class LottoTickets {
         return new LottoTickets(tickets);
     }
 
-    public List<Lotto> values() {
-        return tickets;
-    }
-
     private void validateNotNullOrEmpty(List<Lotto> tickets) {
         if (tickets == null || tickets.isEmpty()) {
             throw new IllegalArgumentException(DeveloperErrorMessage.NULL_VALUE.getMessage());
         }
+    }
+
+    public int size() {
+        return tickets.size();
+    }
+
+    public List<String> toDisplayStrings() {
+        return tickets.stream().map(Lotto::toString).toList();
+    }
+
+    public List<Lotto> values() {
+        return tickets;
     }
 }
