@@ -49,7 +49,7 @@ public class PurchaseAmountTest {
     class ToTicketCountTest {
 
         @ParameterizedTest(name = "[{index}] 구입금액: {0}원 -> 티켓 발행")
-        @ValueSource(ints = {1000, 2000, 10000})
+        @ValueSource(ints = {1_000, 2_000, 10_000})
         void given_createInstance_when_toTicketCount_expect_returnTicketCount(int amount) {
             PurchaseAmount purchaseAmount = PurchaseAmount.of(amount);
             int ticketCount = purchaseAmount.toTicketCount();
