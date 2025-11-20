@@ -26,12 +26,14 @@ public class LottoController {
     public void run() {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
 
-        int ticketCount = getTicketCount(purchaseAmount);
-        printLottoResult(OutputMessage.PURCHASE_COUNT_MESSAGE.format(ticketCount));
-        LottoTickets lottoTickets = getLottoTickets(createLottoMachine(), ticketCount);
-        printPurchasedTickets(lottoTickets);
+        LottoTickets lottoTickets = getLottoTickets(createLottoMachine(), getTicketCount(purchaseAmount));
+        printLottoPurchased(lottoTickets.size(), lottoTickets.toDisplayStrings());
 
         WinningNumbers winningNumbers = getWinningNumbers();
+    }
+
+    private String getUserInput(String inputGuideMessage) {
+        return inputView.askUserInput(inputGuideMessage);
     }
 
     private PurchaseAmount getPurchaseAmount() {
@@ -42,6 +44,35 @@ public class LottoController {
         });
     }
 
+    private int parsePurchaseAmount(String rawPurchaseAmount) {
+        return InputParser.parseIntStrict(rawPurchaseAmount);
+    }
+
+    private LottoTickets getLottoTickets(LottoMachine lottoMachine, int ticketCount) {
+        return LottoTickets.of(lottoMachine.issueTickets(ticketCount));
+    }
+
+    private LottoMachine createLottoMachine() {
+        return LottoMachine.withGenerator(new MissionUtilsLottoNumberGenerator());
+    }
+
+    private int getTicketCount(PurchaseAmount purchaseAmount) {
+        return purchaseAmount.toTicketCount();
+    }
+
+    private void printLottoPurchased(int ticketCount, List<String> lottoTickets) {
+        printLottoResult(OutputMessage.PURCHASE_COUNT_MESSAGE.format(ticketCount));
+        printPurchasedTickets(lottoTickets);
+    }
+
+    private void printLottoResult(String message) {
+        outputView.print(message);
+    }
+
+    private void printPurchasedTickets(List<String> lottoTickets) {
+        outputView.printLines(lottoTickets);
+    }
+
     private WinningNumbers getWinningNumbers() {
         return RetryExecutor.retryUntilValid(() -> {
             String rawWinningNumbers = getUserInput(InputMessage.WINNING_NUMBERS.getMessage());
@@ -50,35 +81,7 @@ public class LottoController {
         });
     }
 
-    private String getUserInput(String inputGuideMessage) {
-        return inputView.askUserInput(inputGuideMessage);
-    }
-
-    private int parsePurchaseAmount(String rawPurchaseAmount) {
-        return InputParser.parseIntStrict(rawPurchaseAmount);
-    }
-
     private List<Integer> parseWinningNumbers(String rawWinningNumbers) {
         return InputParser.parseDelimitedToIntegersStrict(rawWinningNumbers);
-    }
-
-    private int getTicketCount(PurchaseAmount purchaseAmount) {
-        return purchaseAmount.toTicketCount();
-    }
-
-    private void printLottoResult(String message) {
-        outputView.printUserResult(message);
-    }
-
-    private LottoMachine createLottoMachine() {
-        return LottoMachine.withGenerator(new MissionUtilsLottoNumberGenerator());
-    }
-
-    private LottoTickets getLottoTickets(LottoMachine lottoMachine, int ticketCount) {
-        return LottoTickets.of(lottoMachine.issueTickets(ticketCount));
-    }
-
-    private void printPurchasedTickets(LottoTickets lottoTickets) {
-        outputView.printLottoTickets(lottoTickets.values());
     }
 }
