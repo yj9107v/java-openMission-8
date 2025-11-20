@@ -25,7 +25,7 @@ public class BonusNumberTest {
             assertThat(bonusNumber).isNotNull();
         }
 
-        @ParameterizedTest(name = "[{index}] 당첨 번호: {0}번 -> 범위 아님")
+        @ParameterizedTest(name = "[{index}] 보너스 번호: {0}번 -> 범위 아님")
         @ValueSource(ints = {0, 46, 100})
         @DisplayName("로또 번호는 1 ~ 45 범위에 해당되지 않으면 예외가 발생하며 객체 생성 실패한다")
         void given_outOfRangeLottoNumber_when_of_then_throwException(int invalidValue) {
