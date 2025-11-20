@@ -1,6 +1,7 @@
 package lotto;
 
 import java.util.List;
+import lotto.domain.BonusNumber;
 import lotto.domain.LottoMachine;
 import lotto.domain.LottoTickets;
 import lotto.domain.PurchaseAmount;
@@ -30,22 +31,24 @@ public class LottoController {
         printLottoPurchased(lottoTickets.size(), lottoTickets.toDisplayStrings());
 
         WinningNumbers winningNumbers = getWinningNumbers();
+
+        BonusNumber bonusNumber = getBonusNumber();
     }
 
     private String getUserInput(String inputGuideMessage) {
         return inputView.askUserInput(inputGuideMessage);
     }
 
+    private int parseIntStrict(String input) {
+        return InputParser.parseIntStrict(input);
+    }
+
     private PurchaseAmount getPurchaseAmount() {
         return RetryExecutor.retryUntilValid(() -> {
             String rawPurchaseAmount = getUserInput(InputMessage.ASK_PURCHASE_AMOUNT.getMessage());
-            int purchaseAmount = parsePurchaseAmount(rawPurchaseAmount);
+            int purchaseAmount = parseIntStrict(rawPurchaseAmount);
             return PurchaseAmount.of(purchaseAmount);
         });
-    }
-
-    private int parsePurchaseAmount(String rawPurchaseAmount) {
-        return InputParser.parseIntStrict(rawPurchaseAmount);
     }
 
     private LottoTickets getLottoTickets(LottoMachine lottoMachine, int ticketCount) {
@@ -83,5 +86,13 @@ public class LottoController {
 
     private List<Integer> parseWinningNumbers(String rawWinningNumbers) {
         return InputParser.parseDelimitedToIntegersStrict(rawWinningNumbers);
+    }
+
+    private BonusNumber getBonusNumber() {
+        return RetryExecutor.retryUntilValid(() -> {
+            String rawBonusNumber = getUserInput(InputMessage.BONUS_NUMBER.getMessage());
+            int bonusNumber = parseIntStrict(rawBonusNumber);
+            return BonusNumber.of(bonusNumber);
+        });
     }
 }
