@@ -13,14 +13,6 @@ public final class InputParser {
         throw new AssertionError(DeveloperErrorMessage.CANNOT_INSTANCE_CLASS.format(InputParser.class.getName()));
     }
 
-    public static int parseIntStrict(String input) {
-        validateBlank(input);
-        validateNumericStrict(input);
-        validateIntegerRange(input);
-
-        return Integer.parseInt(input);
-    }
-
     public static List<Integer> parseDelimitedToIntegersStrict(String input) {
         return splitByDelimiterStrict(input).stream()
                 .map(InputParser::parseIntStrict)
@@ -30,6 +22,14 @@ public final class InputParser {
     private static List<String> splitByDelimiterStrict(String input) {
         validateBlank(input);
         return List.of(input.split(DELIMITER));
+    }
+
+    public static int parseIntStrict(String input) {
+        validateBlank(input);
+        validateNumericStrict(input);
+        validateIntegerRange(input);
+
+        return Integer.parseInt(input);
     }
 
     private static void validateBlank(String input) {

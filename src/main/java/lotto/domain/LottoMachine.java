@@ -17,16 +17,16 @@ public class LottoMachine {
         return new LottoMachine(generator);
     }
 
-    public List<Lotto> issueTickets(int ticketCount) {
-        return Stream.generate(this::issue)
-                .limit(ticketCount)
-                .toList();
-    }
-
     private void validateNotNull(LottoNumberGenerator generator) {
         if (generator == null) {
             throw new IllegalArgumentException(DeveloperErrorMessage.NULL_VALUE.getMessage());
         }
+    }
+
+    public List<Lotto> issueTickets(int ticketCount) {
+        return Stream.generate(this::issue)
+                .limit(ticketCount)
+                .toList();
     }
 
     private Lotto issue() {

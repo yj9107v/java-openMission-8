@@ -18,15 +18,6 @@ public class PurchaseAmount {
         return new PurchaseAmount(amount);
     }
 
-    public int toTicketCount() {
-        return amount / LottoPolicy.LOTTO_PRICE;
-    }
-
-    // 로또 결과에 메서드 옮기기
-    public double calculateProfitRate(int totalPrice) {
-        return (double) totalPrice / amount * PERCENT;
-    }
-
     private void validate(int amount) {
         validateNotExceedMaxPurchaseAmount(amount);
         validateMultipleOfLottoPrice(amount);
@@ -42,6 +33,15 @@ public class PurchaseAmount {
         if (amount % LottoPolicy.LOTTO_PRICE != REMAINDER_ZERO) {
             throw new IllegalArgumentException(LottoErrorMessage.INVALID_PURCHASE_UNIT.getMessage());
         }
+    }
+
+    public int toTicketCount() {
+        return amount / LottoPolicy.LOTTO_PRICE;
+    }
+    // 로또 결과에 메서드 옮기기
+
+    public double calculateProfitRate(int totalPrice) {
+        return (double) totalPrice / amount * PERCENT;
     }
 
 }
