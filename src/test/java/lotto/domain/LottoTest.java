@@ -46,6 +46,14 @@ class LottoTest {
         }
 
         @Test
+        @DisplayName("빈 리스트가 전달되면 예외를 던진다")
+        void given_emptyList_when_of_throwException() {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> Lotto.of(new ArrayList<>()))
+                    .withMessage(DeveloperErrorMessage.NULL_VALUE.getMessage());
+        }
+
+        @Test
         @DisplayName("로또 번호의 개수가 6개가 넘어가면 예외가 발생하며 객체 생성 실패")
         void given_exceedLottoCount_when_of_then_failureCreateInstance() {
             assertThatIllegalArgumentException()
@@ -94,6 +102,20 @@ class LottoTest {
 
             assertThatThrownBy(() -> returnLotto.add(EXTRA_VALUE))
                     .isInstanceOf(UnsupportedOperationException.class);
+        }
+    }
+
+    @Nested
+    @DisplayName("Lotto 두 로또 번호의 일치 개수 계산")
+    class CountMatchWithTest {
+
+        @Test
+        @DisplayName("당첨 로또와 비교했을 때 일치하는 번호 개수를 반환한다")
+        void given_winningLotto_when_countMatchWith_then_returnsMatchCount() {
+            Lotto winningLotto = Lotto.of(List.of(4, 5, 6, 7, 8, 9));
+
+            int expect = 3;
+            assertThat(validLotto.countMatchWith(winningLotto)).isEqualTo(expect);
         }
     }
 
