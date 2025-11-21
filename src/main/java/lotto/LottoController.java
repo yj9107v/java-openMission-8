@@ -3,8 +3,10 @@ package lotto;
 import java.util.List;
 import lotto.domain.BonusNumber;
 import lotto.domain.LottoMachine;
+import lotto.domain.LottoResult;
 import lotto.domain.LottoTickets;
 import lotto.domain.PurchaseAmount;
+import lotto.domain.Rank;
 import lotto.domain.WinningNumbers;
 import lotto.infra.MissionUtilsLottoNumberGenerator;
 import lotto.message.user.InputMessage;
@@ -32,7 +34,11 @@ public class LottoController {
 
         WinningNumbers winningNumbers = getWinningNumbers();
 
-        BonusNumber bonusNumber = getBonusNumber();
+        BonusNumber bonusNumber = getBonusNumber(winningNumbers);
+
+        LottoResult lottoResult = getLottoResult(lottoTickets, winningNumbers, bonusNumber);
+
+        printWinningStatistics();
     }
 
     private String getUserInput(String inputGuideMessage) {
@@ -88,11 +94,26 @@ public class LottoController {
         return InputParser.parseDelimitedToIntegersStrict(rawWinningNumbers);
     }
 
-    private BonusNumber getBonusNumber() {
+    private BonusNumber getBonusNumber(WinningNumbers winningNumbers) {
         return RetryExecutor.retryUntilValid(() -> {
             String rawBonusNumber = getUserInput(InputMessage.BONUS_NUMBER.getMessage());
             int bonusNumber = parseIntStrict(rawBonusNumber);
-            return BonusNumber.of(bonusNumber);
+            return BonusNumber.of(winningNumbers, bonusNumber);
         });
+    }
+
+    private LottoResult getLottoResult(LottoTickets lottoTickets, WinningNumbers winningNumbers,
+                                       BonusNumber bonusNumber) {
+        return LottoResult.of(getRanks(lottoTickets, winningNumbers, bonusNumber));
+    }
+
+    private static List<Rank> getRanks(LottoTickets lottoTickets, WinningNumbers winningNumbers,
+                                       BonusNumber bonusNumber) {
+        return lottoTickets.evaluateRanks(winningNumbers, bonusNumber);
+    }
+
+    private void printWinningStatistics() {
+        printLottoResult(OutputMessage.WINNING_STATISTICS_MESSAGE.getMessage());
+        printLottoResult(OutputMessage.SEPARATOR.getMessage());
     }
 }
