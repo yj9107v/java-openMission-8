@@ -1,6 +1,8 @@
 package lotto.message.user;
 
-public enum InputMessage {
+import lotto.message.Message;
+
+public enum InputMessage implements Message {
 
     ASK_PURCHASE_AMOUNT("구입금액을 입력해 주세요."),
     WINNING_NUMBERS("당첨 번호를 입력해 주세요."),
@@ -12,6 +14,7 @@ public enum InputMessage {
         this.message = message;
     }
 
+    @Override
     public String getMessage() {
         return message;
     }
