@@ -22,6 +22,15 @@ public class LottoTickets {
         }
     }
 
+    public List<Rank> evaluateRanks(WinningNumbers winningNumbers, BonusNumber bonusNumber) {
+        return tickets.stream()
+                .map(ticket -> Rank.of(
+                        ticket.countMatchWith(winningNumbers.numbers()),
+                        ticket.isContain(bonusNumber.number())
+                ))
+                .toList();
+    }
+
     public int size() {
         return tickets.size();
     }
@@ -30,7 +39,4 @@ public class LottoTickets {
         return tickets.stream().map(Lotto::toString).toList();
     }
 
-    public List<Lotto> values() {
-        return tickets;
-    }
 }
