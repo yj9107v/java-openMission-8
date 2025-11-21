@@ -59,6 +59,12 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
+    public int countMatchWith(Lotto winningLotto) {
+        return (int) numbers.stream()
+                .filter(winningLotto::isContain)
+                .count();
+    }
+
     public boolean isContain(int number) {
         return numbers.contains(number);
     }
@@ -81,8 +87,5 @@ public class Lotto {
     public String toString() {
         return numbers.toString();
     }
-
-    public List<Integer> numbers() {
-        return numbers;
-    }
+    
 }
