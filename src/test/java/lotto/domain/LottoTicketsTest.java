@@ -13,7 +13,9 @@ import org.junit.jupiter.api.Test;
 
 public class LottoTicketsTest {
 
-    private static final Lotto VALID_LOTTO = Lotto.of(List.of(1, 2, 3, 4, 5, 6));
+    private static final List<Integer> VALID_NUMBERS = List.of(1, 2, 3, 4, 5, 6);
+    private final Lotto validLotto = Lotto.of(VALID_NUMBERS);
+    private final LottoTickets validLottoTickets = LottoTickets.of(List.of(validLotto));
 
     @Nested
     @DisplayName("LottoTickets 생성 검증")
@@ -22,10 +24,8 @@ public class LottoTicketsTest {
         @Test
         @DisplayName("올바른 값이 전달되면 LottoTickets 객체를 생성한다")
         void given_validLottoTickets_when_of_then_createInstance() {
-            LottoTickets lottoTickets = LottoTickets.of(List.of(VALID_LOTTO));
-
-            assertThat(lottoTickets).isNotNull();
-            assertThat(lottoTickets.values().size()).isEqualTo(1);
+            assertThat(validLottoTickets).isNotNull();
+            assertThat(validLottoTickets.size()).isEqualTo(1);
         }
 
         @Test
@@ -33,6 +33,14 @@ public class LottoTicketsTest {
         void given_nullArgument_when_of_then_throwException() {
             assertThatIllegalArgumentException()
                     .isThrownBy(() -> LottoTickets.of(null))
+                    .withMessage(DeveloperErrorMessage.NULL_VALUE.getMessage());
+        }
+
+        @Test
+        @DisplayName("빈 리스트가 전달되면 예외를 던진다")
+        void given_emptyList_when_of_throwException() {
+            assertThatIllegalArgumentException()
+                    .isThrownBy(() -> LottoTickets.of(new ArrayList<>()))
                     .withMessage(DeveloperErrorMessage.NULL_VALUE.getMessage());
         }
     }
@@ -44,23 +52,34 @@ public class LottoTicketsTest {
         @Test
         @DisplayName("생성 시 전달된 리스트를 수정해도 LottoTickets 내부 상태는 변경되지 않는다")
         void given_externalListModified_when_originalListChanged_then_internalStateIsUnchanged() {
-            List<Lotto> original = new ArrayList<>(List.of(VALID_LOTTO));
+            List<Lotto> original = new ArrayList<>(List.of(validLotto));
             LottoTickets lottoTickets = LottoTickets.of(original);
 
-            original.add(VALID_LOTTO);
+            original.add(validLotto);
 
-            assertThat(lottoTickets.values()).containsExactly(VALID_LOTTO);
+            int expect = 1;
+            assertThat(lottoTickets.size()).isEqualTo(expect);
         }
 
+    }
+
+    @Nested
+    @DisplayName("LottoTickets 당첨 결과를 계산")
+    class EvaluateRanksTest {
+
+        private static final int VALID_BONUS_NUMBER = 7;
+
         @Test
-        @DisplayName("values()가 반환한 외부 리스트는 수정할 수 없다")
-        void given_lottoTickets_when_values_then_returnedListIsUnmodifiable() {
-            LottoTickets lottoTickets = LottoTickets.of(List.of(VALID_LOTTO));
+        @DisplayName("발행된 로또 티켓들을 당첨 번호 및 보너스 번호와 비교해 당첨 결과를 반환한다")
+        void given_winningAndBonusNumber_when_evaluateRanks_then_returnsRanks() {
+            WinningNumbers winningNumbers = WinningNumbers.of(VALID_NUMBERS);
+            BonusNumber bonusNumber = BonusNumber.of(winningNumbers, VALID_BONUS_NUMBER);
 
-            List<Lotto> returnTickets = lottoTickets.values();
-
-            assertThatThrownBy(() -> returnTickets.add(VALID_LOTTO))
-                    .isInstanceOf(UnsupportedOperationException.class);
+            int expectSize = 1;
+            assertThat(validLottoTickets.evaluateRanks(winningNumbers, bonusNumber))
+                    .isNotNull()
+                    .hasSize(expectSize)
+                    .containsExactly(Rank.FIRST);
         }
     }
 }
