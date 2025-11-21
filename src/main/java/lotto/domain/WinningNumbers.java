@@ -21,8 +21,8 @@ public class WinningNumbers {
         }
     }
 
-    public List<Integer> numbers() {
-        return winningLotto.numbers();
+    public Lotto numbers() {
+        return winningLotto;
     }
 
 }
