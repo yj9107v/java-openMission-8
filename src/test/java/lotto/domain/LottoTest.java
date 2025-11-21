@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
@@ -16,6 +18,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class LottoTest {
 
     private static final List<Integer> VALID_NUMBERS = List.of(1, 2, 3, 4, 5, 6);
+    private static final Lotto validLotto = Lotto.of(VALID_NUMBERS);
 
     @Nested
     @DisplayName("Lotto 생성 시 검증에 성공하면 객체 생성")
@@ -24,10 +27,8 @@ class LottoTest {
         @Test
         @DisplayName("올바른 값이 전달되면 Lotto 객체를 생성한다")
         void given_validLottoNumber_when_of_then_successCreateInstance() {
-            Lotto lotto = Lotto.of(VALID_NUMBERS);
-
-            assertThat(lotto).isNotNull();
-            assertThat(lotto.numbers()).isEqualTo(VALID_NUMBERS);
+            assertThat(validLotto).isNotNull();
+            assertThat(validLotto.numbers()).isEqualTo(VALID_NUMBERS);
         }
 
     }
@@ -83,19 +84,35 @@ class LottoTest {
 
             original.add(EXTRA_VALUE);
 
-            Lotto expected = Lotto.of(VALID_NUMBERS);
-            assertThat(lotto).isEqualTo(expected);
+            assertThat(lotto).isEqualTo(validLotto);
         }
 
         @Test
         @DisplayName("numbers()가 반환한 외부 리스트는 수정할 수 없다")
         void given_integers_when_numbers_then_returnedListIsUnmodifiable() {
-            Lotto lotto = Lotto.of(VALID_NUMBERS);
-
-            List<Integer> returnLotto = lotto.numbers();
+            List<Integer> returnLotto = validLotto.numbers();
 
             assertThatThrownBy(() -> returnLotto.add(EXTRA_VALUE))
                     .isInstanceOf(UnsupportedOperationException.class);
+        }
+    }
+
+    @Nested
+    @DisplayName("Lotto 숫자 포함 여부 조회")
+    class ContainTest {
+
+        @ParameterizedTest(name = "[{index}] 포함된 숫자: {0} -> true 반환")
+        @ValueSource(ints = {1, 2, 3, 4, 5, 6})
+        @DisplayName("로또 번호에 포함된 숫자라면 true를 반환한다")
+        void given_numberIncludeLotto_when_isContain_then_true(int number) {
+            assertThat(validLotto.isContain(number)).isTrue();
+        }
+
+        @ParameterizedTest(name = "[{index}] 포함되지 않은 숫자: {0} -> false 반환")
+        @ValueSource(ints = {7, 8, 9})
+        @DisplayName("로또 번호에 포함되지 않은 숫자라면 false를 반환한다")
+        void given_numberNotIncludeLotto_when_isContain_false(int number) {
+            assertThat(validLotto.isContain(number)).isFalse();
         }
     }
 }
