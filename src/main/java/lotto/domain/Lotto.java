@@ -59,6 +59,10 @@ public class Lotto {
         return new Lotto(numbers);
     }
 
+    public boolean isContain(int number) {
+        return numbers.contains(number);
+    }
+
     @Override
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) {
