@@ -12,7 +12,9 @@ public class LottoResult {
     private LottoResult(List<Rank> ranks) {
         validateNotNullOrEmpty(ranks);
 
-        for (Rank r : Rank.values()) counts.put(r, 0);
+        for (Rank r : Rank.values()) {
+            counts.put(r, 0);
+        }
 
         increment(ranks);
     }
@@ -29,6 +31,13 @@ public class LottoResult {
 
     private void increment(List<Rank> ranks) {
         ranks.forEach(r -> counts.put(r, counts.get(r) + 1));
+    }
+
+    public List<String> toDisplayWinningStatistics() {
+        return counts.entrySet().stream()
+                .filter(entry -> entry.getKey().isWinning())
+                .map(entry -> entry.getKey().format(entry.getValue()))
+                .toList();
     }
 
 }
