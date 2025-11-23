@@ -7,13 +7,13 @@ import lotto.message.developer.DeveloperErrorMessage;
 
 public class LottoResult {
 
-    private final Map<Rank, Integer> counts = new EnumMap<>(Rank.class);
+    private final Map<Rank, Integer> result = new EnumMap<>(Rank.class);
 
     private LottoResult(List<Rank> ranks) {
         validateNotNullOrEmpty(ranks);
 
         for (Rank r : Rank.values()) {
-            counts.put(r, 0);
+            result.put(r, 0);
         }
 
         increment(ranks);
@@ -30,14 +30,20 @@ public class LottoResult {
     }
 
     private void increment(List<Rank> ranks) {
-        ranks.forEach(r -> counts.put(r, counts.get(r) + 1));
+        ranks.forEach(r -> result.put(r, result.get(r) + 1));
     }
 
     public List<String> toDisplayWinningStatistics() {
-        return counts.entrySet().stream()
-                .filter(entry -> entry.getKey().isWinning())
-                .map(entry -> entry.getKey().format(entry.getValue()))
-                .toList();
+        return List.copyOf(result.entrySet().stream()
+                .filter(e -> e.getKey().isWinning())
+                .map(e -> e.getKey().format(e.getValue()))
+                .toList());
+    }
+
+    public int calculateTotalPrize() {
+        return result.entrySet().stream()
+                .mapToInt(e -> e.getKey().getPrize() * e.getValue())
+                .sum();
     }
 
 }
