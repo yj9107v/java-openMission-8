@@ -28,7 +28,7 @@ class LottoTest {
         @DisplayName("올바른 값이 전달되면 Lotto 객체를 생성한다")
         void given_validLottoNumber_when_of_then_successCreateInstance() {
             assertThat(validLotto).isNotNull();
-            assertThat(validLotto.numbers()).isEqualTo(VALID_NUMBERS);
+            assertThat(validLotto).isEqualTo(Lotto.of(VALID_NUMBERS));
         }
 
     }
@@ -82,7 +82,6 @@ class LottoTest {
     @DisplayName("Lotto 방어적 복사/내부 리스트 불변성 테스트")
     class ImmutabilityTest {
 
-        private final int EXTRA_VALUE = 7;
 
         @Test
         @DisplayName("생성 시 전달된 리스트를 수정해도 Lotto 내부 상태는 변경되지 않는다")
@@ -90,19 +89,14 @@ class LottoTest {
             List<Integer> original = new ArrayList<>(VALID_NUMBERS);
             Lotto lotto = Lotto.of(original);
 
-            original.add(EXTRA_VALUE);
+            int extraValue = 7;
+            original.add(extraValue);
 
             assertThat(lotto).isEqualTo(validLotto);
         }
+        
+        // 반환 메서드 없음
 
-        @Test
-        @DisplayName("numbers()가 반환한 외부 리스트는 수정할 수 없다")
-        void given_integers_when_numbers_then_returnedListIsUnmodifiable() {
-            List<Integer> returnLotto = validLotto.numbers();
-
-            assertThatThrownBy(() -> returnLotto.add(EXTRA_VALUE))
-                    .isInstanceOf(UnsupportedOperationException.class);
-        }
     }
 
     @Nested
