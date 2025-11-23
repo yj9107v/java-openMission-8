@@ -43,16 +43,22 @@ public class LottoResultTest {
     }
 
     @Nested
-    @DisplayName("LottoResult 총 상금 계산")
-    class CalculateTotalPrizeTest {
+    @DisplayName("LottoResult 총 수익률 계산")
+    class CalculateProfitRateTest {
+
+        private static final int PERCENT = 100;
 
         @Test
-        @DisplayName("로또 결과의 총 상금을 계산한다")
-        void given_lottoResult_when_calculateTotalPrize_then_totalPrize() {
+        @DisplayName("로또 결과의 총 수익률을 계산한다")
+        void given_totalPrizeAndPurchaseAmount_when_calculateTotalPrize_then_profitRate() {
             LottoResult lottoResult = LottoResult.of(ranks);
 
-            int expect = 2_030_010_000; // 1등 1개, 2등 1개, 5등 2개 -> total: 20억3천1만원
-            assertThat(lottoResult.calculateTotalPrize()).isEqualTo(expect);
+            int totalPrize = 2_030_010_000; // 1등 1개, 2등 1개, 5등 2개 -> total: 20억3천1만원
+            int amount = 8_000; // 구매금액 8,000원
+            PurchaseAmount purchaseAmount = PurchaseAmount.of(amount);
+
+            double expectProfitRate = (double) totalPrize / amount * PERCENT;
+            assertThat(lottoResult.calculateProfitRate(purchaseAmount)).isEqualTo(expectProfitRate);
         }
     }
 }
