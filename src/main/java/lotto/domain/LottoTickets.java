@@ -35,7 +35,7 @@ public class LottoTickets {
         return tickets.size();
     }
 
-    public List<String> toDisplayStrings() {
+    public List<String> toDisplayTickets() {
         return tickets.stream().map(Lotto::toString).toList();
     }
 
