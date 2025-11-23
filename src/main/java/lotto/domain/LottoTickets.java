@@ -23,12 +23,12 @@ public class LottoTickets {
     }
 
     public List<Rank> evaluateRanks(WinningNumbers winningNumbers, BonusNumber bonusNumber) {
-        return tickets.stream()
+        return List.copyOf(tickets.stream()
                 .map(ticket -> Rank.of(
                         ticket.countMatchWith(winningNumbers.numbers()),
                         ticket.isContain(bonusNumber.number())
                 ))
-                .toList();
+                .toList());
     }
 
     public int size() {
@@ -36,7 +36,7 @@ public class LottoTickets {
     }
 
     public List<String> toDisplayTickets() {
-        return tickets.stream().map(Lotto::toString).toList();
+        return List.copyOf(tickets.stream().map(Lotto::toString).toList());
     }
 
 }
