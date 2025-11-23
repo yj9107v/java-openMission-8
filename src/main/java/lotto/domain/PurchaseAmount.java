@@ -38,10 +38,8 @@ public class PurchaseAmount {
     public int toTicketCount() {
         return amount / LottoPolicy.LOTTO_PRICE;
     }
-    // 로또 결과에 메서드 옮기기
 
-    public double calculateProfitRate(int totalPrice) {
-        return (double) totalPrice / amount * PERCENT;
+    public int value() {
+        return amount;
     }
-
 }
