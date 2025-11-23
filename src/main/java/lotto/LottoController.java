@@ -30,6 +30,7 @@ public class LottoController {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
 
         LottoTickets lottoTickets = getLottoTickets(createLottoMachine(), getTicketCount(purchaseAmount));
+
         printLottoPurchased(lottoTickets.size(), lottoTickets.toDisplayTickets());
 
         WinningNumbers winningNumbers = getWinningNumbers();
@@ -39,9 +40,12 @@ public class LottoController {
         LottoResult lottoResult = getLottoResult(lottoTickets, winningNumbers, bonusNumber);
 
         printWinningStatistics(lottoResult.toDisplayWinningStatistics());
+
+        printProfitRate(getProfitRate(lottoResult, purchaseAmount));
     }
 
     // 비즈니스 메서드
+
     private PurchaseAmount getPurchaseAmount() {
         return RetryExecutor.retryUntilValid(() -> {
             String rawPurchaseAmount = getUserInput(InputMessage.ASK_PURCHASE_AMOUNT.getMessage());
@@ -49,7 +53,6 @@ public class LottoController {
             return PurchaseAmount.of(purchaseAmount);
         });
     }
-
     private LottoTickets getLottoTickets(LottoMachine lottoMachine, int ticketCount) {
         return LottoTickets.of(lottoMachine.issueTickets(ticketCount));
     }
@@ -101,6 +104,14 @@ public class LottoController {
         printLottoResult(OutputMessage.WINNING_STATISTICS_MESSAGE.getMessage());
         printLottoResult(OutputMessage.SEPARATOR.getMessage());
         printLottoResult(winningStatistics);
+    }
+
+    private double getProfitRate(LottoResult lottoResult, PurchaseAmount purchaseAmount) {
+        return lottoResult.calculateProfitRate(purchaseAmount);
+    }
+
+    private void printProfitRate(double profitRate) {
+        printLottoResult(OutputMessage.PROFIT_RATE_MESSAGE.format(profitRate));
     }
 
     // 공통 메서드
