@@ -8,6 +8,7 @@ import lotto.message.developer.DeveloperErrorMessage;
 public class LottoResult {
 
     private final Map<Rank, Integer> result = new EnumMap<>(Rank.class);
+    private static final int PERCENT = 100;
 
     private LottoResult(List<Rank> ranks) {
         validateNotNullOrEmpty(ranks);
@@ -40,7 +41,11 @@ public class LottoResult {
                 .toList());
     }
 
-    public int calculateTotalPrize() {
+    public double calculateProfitRate(PurchaseAmount purchaseAmount) {
+        return (double) calculateTotalPrize() / purchaseAmount.value() * PERCENT;
+    }
+
+    private int calculateTotalPrize() {
         return result.entrySet().stream()
                 .mapToInt(e -> e.getKey().getPrize() * e.getValue())
                 .sum();
