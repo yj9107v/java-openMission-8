@@ -60,26 +60,39 @@ public class LottoTicketsTest {
             int expect = 1;
             assertThat(lottoTickets.size()).isEqualTo(expect);
         }
+        
+        // 반환 메서드 없음
 
     }
 
     @Nested
-    @DisplayName("LottoTickets 당첨 결과를 계산")
+    @DisplayName("LottoTickets 당첨 결과를 계산 및 수정 불가")
     class EvaluateRanksTest {
 
         private static final int VALID_BONUS_NUMBER = 7;
+        private final WinningNumbers winningNumbers = WinningNumbers.of(VALID_NUMBERS);
+        private final BonusNumber bonusNumber = BonusNumber.of(winningNumbers, VALID_BONUS_NUMBER);
+
 
         @Test
         @DisplayName("발행된 로또 티켓들을 당첨 번호 및 보너스 번호와 비교해 당첨 결과를 반환한다")
         void given_winningAndBonusNumber_when_evaluateRanks_then_returnsRanks() {
-            WinningNumbers winningNumbers = WinningNumbers.of(VALID_NUMBERS);
-            BonusNumber bonusNumber = BonusNumber.of(winningNumbers, VALID_BONUS_NUMBER);
-
             int expectSize = 1;
             assertThat(validLottoTickets.evaluateRanks(winningNumbers, bonusNumber))
                     .isNotNull()
                     .hasSize(expectSize)
                     .containsExactly(Rank.FIRST);
+        }
+
+        @Test
+        @DisplayName("당첨 결과를 반환한 외부 리스트는 수정할 수 없다")
+        void given_ranks_when_evaluateRanks_then_returnedListIsUnmodifiable() {
+            List<Rank> returnRanks = validLottoTickets.evaluateRanks(winningNumbers, bonusNumber);
+
+            Rank extraValue = Rank.FIRST;
+
+            assertThatThrownBy(() -> returnRanks.add(extraValue))
+                    .isInstanceOf(UnsupportedOperationException.class);
         }
     }
 }
