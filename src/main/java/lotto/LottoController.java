@@ -30,7 +30,7 @@ public class LottoController {
         PurchaseAmount purchaseAmount = getPurchaseAmount();
 
         LottoTickets lottoTickets = getLottoTickets(createLottoMachine(), getTicketCount(purchaseAmount));
-        printLottoPurchased(lottoTickets.size(), lottoTickets.toDisplayStrings());
+        printLottoPurchased(lottoTickets.size(), lottoTickets.toDisplayTickets());
 
         WinningNumbers winningNumbers = getWinningNumbers();
 
@@ -38,17 +38,10 @@ public class LottoController {
 
         LottoResult lottoResult = getLottoResult(lottoTickets, winningNumbers, bonusNumber);
 
-        printWinningStatistics();
+        printWinningStatistics(lottoResult.toDisplayWinningStatistics());
     }
 
-    private String getUserInput(String inputGuideMessage) {
-        return inputView.askUserInput(inputGuideMessage);
-    }
-
-    private int parseIntStrict(String input) {
-        return InputParser.parseIntStrict(input);
-    }
-
+    // 비즈니스 메서드
     private PurchaseAmount getPurchaseAmount() {
         return RetryExecutor.retryUntilValid(() -> {
             String rawPurchaseAmount = getUserInput(InputMessage.ASK_PURCHASE_AMOUNT.getMessage());
@@ -71,15 +64,7 @@ public class LottoController {
 
     private void printLottoPurchased(int ticketCount, List<String> lottoTickets) {
         printLottoResult(OutputMessage.PURCHASE_COUNT_MESSAGE.format(ticketCount));
-        printPurchasedTickets(lottoTickets);
-    }
-
-    private void printLottoResult(String message) {
-        outputView.print(message);
-    }
-
-    private void printPurchasedTickets(List<String> lottoTickets) {
-        outputView.printLines(lottoTickets);
+        printLottoResult(lottoTickets);
     }
 
     private WinningNumbers getWinningNumbers() {
@@ -112,8 +97,26 @@ public class LottoController {
         return lottoTickets.evaluateRanks(winningNumbers, bonusNumber);
     }
 
-    private void printWinningStatistics() {
+    private void printWinningStatistics(List<String> winningStatistics) {
         printLottoResult(OutputMessage.WINNING_STATISTICS_MESSAGE.getMessage());
         printLottoResult(OutputMessage.SEPARATOR.getMessage());
+        printLottoResult(winningStatistics);
+    }
+
+    // 공통 메서드
+    private String getUserInput(String inputGuideMessage) {
+        return inputView.askUserInput(inputGuideMessage);
+    }
+
+    private int parseIntStrict(String input) {
+        return InputParser.parseIntStrict(input);
+    }
+
+    private void printLottoResult(String message) {
+        outputView.print(message);
+    }
+
+    private void printLottoResult(List<String> message) {
+        outputView.printLines(message);
     }
 }
